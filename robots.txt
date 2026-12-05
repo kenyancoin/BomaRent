@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /BomaRent/admin.html
+Sitemap: https://kenyancoin.github.io/BomaRent/sitemap.xml
