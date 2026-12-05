@@ -6,11 +6,8 @@
   "background_color": "#070b14",
   "theme_color": "#070b14",
   "icons": [
-    {
-      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%23070b14'/><path d='M36 92L96 40l60 52v60a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8V92z' fill='none' stroke='%23fde68a' stroke-width='12'/><path d='M78 160v-42a18 18 0 0 1 36 0v42' fill='none' stroke='%2310b981' stroke-width='12'/></svg>",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
