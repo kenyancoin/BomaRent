@@ -6,18 +6,18 @@
   <meta name="theme-color" content="#070b14" />
   <title>BomaRent — Classic Property Rent, Bills &amp; WhatsApp Receipts</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg: #070b14;
-      --card: rgba(12, 19, 34, 0.84);
+      --card: rgba(12, 19, 34, 0.85);
       --card-solid: #0f172a;
       --border: rgba(148, 163, 184, 0.2);
       --text: #f8fafc;
       --muted: #cbd5e1;
       --soft: #94a3b8;
       --green: #10b981;
-      --green-dark: #059669;
       --wa: #25d366;
       --gold: #f59e0b;
       --gold-light: #fde68a;
@@ -33,31 +33,16 @@
       overflow-x: hidden;
     }
 
-    /* === CLASSIC APARTMENTS BACKGROUND SLIDESHOW === */
-    .bg-slideshow {
-      position: fixed;
-      inset: 0;
-      z-index: -3;
-      overflow: hidden;
-      background: #070b14;
-    }
+    /* Background Slideshow */
+    .bg-slideshow { position: fixed; inset: 0; z-index: -3; overflow: hidden; background: #070b14; }
     .bg-slide {
-      position: absolute;
-      inset: -4%;
-      background-size: cover;
-      background-position: center;
-      opacity: 0;
-      transform: scale(1.03);
+      position: absolute; inset: -4%; background-size: cover; background-position: center;
+      opacity: 0; transform: scale(1.03);
       transition: opacity 1.8s ease-in-out, transform 10s ease-out;
     }
-    .bg-slide.active {
-      opacity: 1;
-      transform: scale(1.1);
-    }
+    .bg-slide.active { opacity: 1; transform: scale(1.1); }
     .bg-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
+      position: fixed; inset: 0; z-index: -2;
       background:
         radial-gradient(circle at top left, rgba(245, 158, 11, 0.16), transparent 45%),
         radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.16), transparent 45%),
@@ -65,18 +50,12 @@
     }
 
     .wrap { max-width: 860px; margin: 0 auto; }
-
-    /* Topbar & Customizable Logo */
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 18px; flex-wrap: wrap;
-    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
     .brand-logo-box {
       width: 46px; height: 46px; border-radius: 13px; overflow: hidden;
       background: linear-gradient(135deg, rgba(245,158,11,0.25), rgba(16,185,129,0.25));
-      border: 1px solid rgba(251,191,36,0.45);
-      display: grid; place-items: center; flex-shrink: 0;
+      border: 1px solid rgba(251,191,36,0.45); display: grid; place-items: center; flex-shrink: 0;
       box-shadow: 0 8px 20px rgba(245, 158, 11, 0.2);
     }
     .brand-logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -103,14 +82,8 @@
       background: rgba(15, 23, 42, 0.88); padding: 6px; border-radius: 14px;
       border: 1px solid var(--border); margin-bottom: 14px;
     }
-    .tab {
-      border: none; background: transparent; color: var(--soft);
-      padding: 11px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
-    }
-    .tab.active {
-      background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(16,185,129,0.22));
-      color: var(--gold-light); border: 1px solid rgba(251,191,36,0.38);
-    }
+    .tab { border: none; background: transparent; color: var(--soft); padding: 11px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+    .tab.active { background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(16,185,129,0.22)); color: var(--gold-light); border: 1px solid rgba(251,191,36,0.38); }
 
     .card {
       background: var(--card); backdrop-filter: blur(16px);
@@ -120,11 +93,12 @@
     }
     .field { margin-bottom: 13px; }
     .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { display: block; font-size: 0.82rem; font-weight: 600; color: #e2e8f0; margin-bottom: 5px; }
+    .field-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    label { display: block; font-size: 0.81rem; font-weight: 600; color: #e2e8f0; margin-bottom: 5px; }
     input, select {
       width: 100%; padding: 11px 12px; border-radius: 11px;
       border: 1px solid rgba(148, 163, 184, 0.25); background: rgba(7, 11, 20, 0.82);
-      color: var(--text); font-size: 0.95rem; outline: none;
+      color: var(--text); font-size: 0.94rem; outline: none;
     }
     input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16); }
     .hint { font-size: 0.75rem; color: var(--soft); margin-top: 4px; }
@@ -132,19 +106,14 @@
     .btn {
       border: none; border-radius: 11px; padding: 12px 16px;
       font-weight: 800; font-size: 0.92rem; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
     }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-full { width: 100%; }
     .btn-primary { background: linear-gradient(135deg, #f59e0b, #10b981); color: #070b14; }
     .btn-green { background: var(--green); color: #042f2e; }
     .btn-wa { background: var(--wa); color: #052e16; }
-    .btn-chrome {
-      background: linear-gradient(135deg, #3b82f6, #10b981);
-      color: #ffffff;
-      box-shadow: 0 10px 26px rgba(59, 130, 246, 0.32);
-    }
+    .btn-chrome { background: linear-gradient(135deg, #3b82f6, #10b981); color: #ffffff; box-shadow: 0 10px 26px rgba(59, 130, 246, 0.32); }
     .btn-outline { background: rgba(30, 41, 59, 0.85); color: #e2e8f0; border: 1px solid var(--border); }
     .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
     .btn-sm { padding: 7px 11px; font-size: 0.79rem; border-radius: 9px; }
@@ -155,10 +124,7 @@
     .hidden { display: none !important; }
 
     /* Dashboard */
-    .dash-head {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
-    }
+    .dash-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
     .prop-title { font-size: 1.35rem; font-weight: 900; color: var(--gold-light); }
     .prop-sub { font-size: 0.82rem; color: var(--soft); margin-top: 2px; }
     .plan-bar {
@@ -168,34 +134,25 @@
     }
     .plan-bar.pro { border-color: rgba(251, 191, 36, 0.55); background: rgba(245, 158, 11, 0.11); }
 
-    .controls-row {
-      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; margin-bottom: 14px;
-    }
-    .month-wrap { display: flex; align-items: center; gap: 8px; }
+    .controls-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .month-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .month-wrap input { width: auto; padding: 9px 11px; font-weight: 700; }
 
-    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
-    @media (min-width: 600px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (min-width: 640px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
     .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 13px; }
-    .kpi-lbl { font-size: 0.73rem; color: var(--soft); font-weight: 700; text-transform: uppercase; }
-    .kpi-val { font-size: 1.15rem; font-weight: 900; margin-top: 4px; }
+    .kpi-lbl { font-size: 0.72rem; color: var(--soft); font-weight: 700; text-transform: uppercase; }
+    .kpi-val { font-size: 1.12rem; font-weight: 900; margin-top: 4px; }
 
     .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
-    .chip {
-      border: 1px solid var(--border); background: rgba(15,23,42,0.8); color: var(--soft);
-      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
-    }
+    .chip { border: 1px solid var(--border); background: rgba(15,23,42,0.8); color: var(--soft); padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
     .chip.active { background: rgba(16,185,129,0.2); border-color: var(--green); color: #6ee7b7; }
     .search-box { flex: 1; min-width: 170px; }
 
     .unit-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 15px; margin-bottom: 12px; }
     .unit-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
     .unit-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .unit-tag {
-      background: rgba(245, 158, 11, 0.16); color: var(--gold-light);
-      border: 1px solid rgba(245, 158, 11, 0.35); font-weight: 900; font-size: 0.84rem; padding: 3px 9px; border-radius: 8px;
-    }
+    .unit-tag { background: rgba(245, 158, 11, 0.16); color: var(--gold-light); border: 1px solid rgba(245, 158, 11, 0.35); font-weight: 900; font-size: 0.84rem; padding: 3px 9px; border-radius: 8px; }
     .tenant-name { font-weight: 800; font-size: 1rem; }
     .status { font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
     .st-paid { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
@@ -203,21 +160,28 @@
     .st-unpaid { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
     .st-vacant { background: rgba(148,163,184,0.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.3); }
 
-    .unit-nums {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      background: rgba(7, 11, 20, 0.72); border-radius: 11px; padding: 10px; margin-bottom: 11px; font-size: 0.8rem;
-    }
+    .unit-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: rgba(7, 11, 20, 0.72); border-radius: 11px; padding: 10px; margin-bottom: 11px; font-size: 0.8rem; }
     .unit-nums span { display: block; font-size: 0.7rem; color: var(--soft); }
     .unit-nums strong { font-size: 0.88rem; }
     .unit-actions { display: flex; gap: 7px; flex-wrap: wrap; }
 
-    /* === EDUCATING & WHY CHOOSE BOMARENT (WITH PROPERTY PHOTOS) === */
+    /* Expenses Card */
+    .exp-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; background: rgba(7, 11, 20, 0.75); border: 1px solid var(--border);
+      border-radius: 11px; margin-bottom: 8px; font-size: 0.86rem;
+    }
+    .meter-box {
+      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px; padding: 12px; margin-bottom: 13px;
+    }
+    .meter-box-title { font-size: 0.78rem; font-weight: 800; color: #34d399; text-transform: uppercase; margin-bottom: 8px; }
+    .meter-preview { font-size: 0.82rem; color: var(--gold-light); font-weight: 700; margin-top: 6px; }
+
+    /* Educating + Why Choose BomaRent */
     .edu-section { margin-top: 42px; }
     .sec-head { text-align: center; margin-bottom: 22px; }
-    .sec-kicker {
-      display: inline-block; font-size: 0.75rem; font-weight: 800; letter-spacing: 1px;
-      text-transform: uppercase; color: #34d399; margin-bottom: 6px;
-    }
+    .sec-kicker { display: inline-block; font-size: 0.75rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #34d399; margin-bottom: 6px; }
     .sec-title { font-size: 1.55rem; font-weight: 900; color: #f8fafc; line-height: 1.25; }
     .sec-sub { color: var(--muted); font-size: 0.92rem; max-width: 600px; margin: 8px auto 0; line-height: 1.55; }
 
@@ -225,8 +189,7 @@
     .story-card {
       background: var(--card); backdrop-filter: blur(14px);
       border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
-      display: grid; grid-template-columns: 1fr;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      display: grid; grid-template-columns: 1fr; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
     @media (min-width: 680px) {
       .story-card { grid-template-columns: 1fr 1.25fr; align-items: stretch; }
@@ -249,15 +212,15 @@
     .story-points { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
     .story-points li { font-size: 0.86rem; color: #e2e8f0; display: flex; gap: 8px; align-items: flex-start; }
 
-    /* === PRICING / CHARGES SECTION === */
+    /* Pricing Section */
     .pricing-section { margin-top: 38px; }
     .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
     @media (min-width: 640px) { .pricing-grid { grid-template-columns: 1fr 1fr; } }
     .price-card {
       background: var(--card); backdrop-filter: blur(14px);
-      border: 1px solid var(--border); border-radius: 20px;
-      padding: 24px 20px; display: flex; flex-direction: column;
-      justify-content: space-between; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border); border-radius: 20px; padding: 24px 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
     .price-card.pro-card {
       border: 1.5px solid rgba(251, 191, 36, 0.6);
@@ -267,8 +230,7 @@
     .pop-badge {
       position: absolute; top: 14px; right: 14px;
       background: linear-gradient(135deg, #f59e0b, #fbbf24);
-      color: #070b14; font-size: 0.7rem; font-weight: 900;
-      padding: 4px 10px; border-radius: 999px; text-transform: uppercase;
+      color: #070b14; font-size: 0.7rem; font-weight: 900; padding: 4px 10px; border-radius: 999px; text-transform: uppercase;
     }
     .price-tier { font-size: 0.85rem; font-weight: 800; color: #34d399; text-transform: uppercase; letter-spacing: 0.6px; }
     .pro-card .price-tier { color: var(--gold-light); }
@@ -278,49 +240,39 @@
     .price-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
     .price-list li { font-size: 0.88rem; color: #e2e8f0; display: flex; gap: 8px; align-items: flex-start; }
 
-    /* === CHROME / APK DOWNLOAD SECTION === */
+    /* Chrome / APK Download */
     .download-card {
       margin-top: 30px;
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(16, 185, 129, 0.14));
       border: 1px solid rgba(59, 130, 246, 0.45);
-      border-radius: 20px; padding: 24px 20px; text-align: center;
-      backdrop-filter: blur(14px);
+      border-radius: 20px; padding: 24px 20px; text-align: center; backdrop-filter: blur(14px);
     }
     .download-card h3 { font-size: 1.22rem; font-weight: 900; color: #f8fafc; margin-bottom: 6px; }
     .download-card p { font-size: 0.88rem; color: var(--muted); max-width: 540px; margin: 0 auto 16px; line-height: 1.5; }
     .chrome-btn-wrap { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 
-    /* === SUPPORT & POLICIES FOOTER === */
+    /* Support & Policies */
     .contact-card {
-      margin-top: 24px;
-      background: var(--card); backdrop-filter: blur(14px);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 20px; padding: 22px 20px; text-align: center;
+      margin-top: 24px; background: var(--card); backdrop-filter: blur(14px);
+      border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 20px; padding: 22px 20px; text-align: center;
     }
     .contact-card h3 { font-size: 1.15rem; font-weight: 800; color: var(--gold-light); margin-bottom: 6px; }
     .contact-card .c-sub { font-size: 0.86rem; color: var(--soft); margin-bottom: 14px; }
     .contact-grid { display: grid; grid-template-columns: 1fr; gap: 10px; text-align: left; }
     @media (min-width: 580px) { .contact-grid { grid-template-columns: repeat(2, 1fr); } }
-    .c-item {
-      background: rgba(7, 11, 20, 0.78); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px 14px; font-size: 0.85rem;
-    }
+    .c-item { background: rgba(7, 11, 20, 0.78); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 0.85rem; }
     .c-item span { display: block; font-size: 0.71rem; color: #34d399; font-weight: 800; text-transform: uppercase; margin-bottom: 3px; }
     .c-item a, .c-item strong { color: #f8fafc; text-decoration: none; word-break: break-word; font-weight: 700; }
 
     .policies-bar { margin-top: 24px; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
-    .policy-link {
-      background: none; border: none; color: #94a3b8; font-size: 0.82rem;
-      font-weight: 600; cursor: pointer; text-decoration: underline;
-    }
+    .policy-link { background: none; border: none; color: #94a3b8; font-size: 0.82rem; font-weight: 600; cursor: pointer; text-decoration: underline; }
     .policy-link:hover { color: var(--gold-light); }
     .site-footer { text-align: center; margin-top: 14px; color: #64748b; font-size: 0.8rem; line-height: 1.6; }
 
     /* Modals */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(5px); z-index: 60;
-      display: none; align-items: center; justify-content: center; padding: 14px;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px);
+      z-index: 60; display: none; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-bg.open { display: flex; }
     .modal {
@@ -331,10 +283,7 @@
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
     .modal-head h3 { font-size: 1.1rem; color: var(--gold-light); }
     .close-x { border: none; background: #1e293b; color: #cbd5e1; width: 32px; height: 32px; border-radius: 999px; cursor: pointer; font-size: 1rem; flex-shrink: 0; }
-    .pay-hist-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 8px 10px; background: rgba(7, 11, 20, 0.75); border-radius: 9px; margin-bottom: 7px; font-size: 0.82rem;
-    }
+    .pay-hist-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; background: rgba(7, 11, 20, 0.75); border-radius: 9px; margin-bottom: 7px; font-size: 0.82rem; }
     .receipt-preview { width: 100%; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; display: block; }
     .pay-box { background: #070b14; border: 1px solid var(--green); border-radius: 12px; padding: 13px; margin: 12px 0; font-size: 0.88rem; line-height: 1.55; }
     .policy-text { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
@@ -391,12 +340,12 @@
     <section id="authSection">
       <div class="hero">
         <h1>Manage Your Apartments, Track Rent &amp; Send Official Receipts on WhatsApp</h1>
-        <p>Built for Kenyan landlords, caretakers, and property managers. Replace messy exercise books with instant rent tracking, utility billing, and verifiable PNG receipts.</p>
+        <p>Built for Kenyan landlords, caretakers, and property managers. Replace messy exercise books with instant rent tracking, water meter billing, expense tracking, and verifiable PNG receipts.</p>
         <div class="pills">
           <span class="pill">💳 Free (3 Units) • Pro KES 800/mo</span>
-          <span class="pill">🧾 Downloadable PNG Receipts</span>
+          <span class="pill">💧 Water Meter Calculator</span>
+          <span class="pill">🧾 PNG Receipts &amp; CSV Export</span>
           <span class="pill">💬 1-Tap WhatsApp Reminders</span>
-          <span class="pill">📱 M-Pesa Ready</span>
         </div>
       </div>
 
@@ -407,46 +356,20 @@
         </div>
 
         <form id="regForm" class="card" onsubmit="registerProperty(event)">
-          <div class="field">
-            <label>Property / Apartment Name *</label>
-            <input id="rName" type="text" placeholder="e.g. Umoja Heights Apartments" required oninput="autoSlug()" />
-          </div>
-          <div class="field">
-            <label>Property ID *</label>
-            <input id="rSlug" type="text" placeholder="e.g. umoja-heights" required />
-            <div class="hint">Letters, numbers &amp; dashes only. Used to log back in anytime.</div>
-          </div>
+          <div class="field"><label>Property / Apartment Name *</label><input id="rName" type="text" placeholder="e.g. Umoja Heights Apartments" required oninput="autoSlug()" /></div>
+          <div class="field"><label>Property ID *</label><input id="rSlug" type="text" placeholder="e.g. umoja-heights" required /><div class="hint">Letters, numbers &amp; dashes only. Used to log back in anytime.</div></div>
           <div class="field-row">
-            <div class="field">
-              <label>Landlord / Caretaker Name</label>
-              <input id="rOwner" type="text" placeholder="e.g. Enock" />
-            </div>
-            <div class="field">
-              <label>WhatsApp Number *</label>
-              <input id="rWa" type="tel" placeholder="e.g. 0712345678" required />
-            </div>
+            <div class="field"><label>Landlord / Caretaker Name</label><input id="rOwner" type="text" placeholder="e.g. Enock" /></div>
+            <div class="field"><label>WhatsApp Number *</label><input id="rWa" type="tel" placeholder="e.g. 0712345678" required /></div>
           </div>
-          <div class="field">
-            <label>M-Pesa Paybill / Till for Rent (Optional)</label>
-            <input id="rMpesa" type="text" placeholder="e.g. Paybill 247247 Acc 123456" />
-            <div class="hint">Printed automatically on tenant receipts and payment reminders.</div>
-          </div>
-          <div class="field">
-            <label>4-Digit Edit PIN *</label>
-            <input id="rPin" type="password" inputmode="numeric" maxlength="8" placeholder="e.g. 1234" required />
-          </div>
+          <div class="field"><label>M-Pesa Paybill / Till for Rent (Optional)</label><input id="rMpesa" type="text" placeholder="e.g. Paybill 247247 Acc 123456" /><div class="hint">Printed automatically on tenant receipts and payment reminders.</div></div>
+          <div class="field"><label>4-Digit Edit PIN *</label><input id="rPin" type="password" inputmode="numeric" maxlength="8" placeholder="e.g. 1234" required /></div>
           <button type="submit" id="rBtn" class="btn btn-primary btn-full">Create Property Dashboard →</button>
         </form>
 
         <form id="logForm" class="card hidden" onsubmit="loginProperty(event)">
-          <div class="field">
-            <label>Property ID *</label>
-            <input id="lSlug" type="text" placeholder="e.g. umoja-heights" required />
-          </div>
-          <div class="field">
-            <label>Edit PIN *</label>
-            <input id="lPin" type="password" inputmode="numeric" placeholder="Enter your PIN" required />
-          </div>
+          <div class="field"><label>Property ID *</label><input id="lSlug" type="text" placeholder="e.g. umoja-heights" required /></div>
+          <div class="field"><label>Edit PIN *</label><input id="lPin" type="password" inputmode="numeric" placeholder="Enter your PIN" required /></div>
           <button type="submit" id="lBtn" class="btn btn-primary btn-full">Open Dashboard</button>
         </form>
       </div>
@@ -459,7 +382,10 @@
           <div class="prop-title" id="dPropName">Property</div>
           <div class="prop-sub" id="dPropSub"></div>
         </div>
-        <button class="btn btn-primary" onclick="openAddUnitModal()">+ Add House / Unit</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="exportMonthlyCsv()">⬇ Export CSV</button>
+          <button class="btn btn-primary" onclick="openAddUnitModal()">+ Add House / Unit</button>
+        </div>
       </div>
 
       <div id="planBar" class="plan-bar"></div>
@@ -473,9 +399,11 @@
       </div>
 
       <div class="kpis">
-        <div class="kpi"><div class="kpi-lbl">Expected</div><div class="kpi-val" id="kpiExpected" style="color:#e2e8f0;">KES 0</div></div>
+        <div class="kpi"><div class="kpi-lbl">Expected Rent</div><div class="kpi-val" id="kpiExpected" style="color:#e2e8f0;">KES 0</div></div>
         <div class="kpi"><div class="kpi-lbl">Collected</div><div class="kpi-val" id="kpiCollected" style="color:#34d399;">KES 0</div></div>
-        <div class="kpi"><div class="kpi-lbl">Pending</div><div class="kpi-val" id="kpiPending" style="color:#fca5a5;">KES 0</div></div>
+        <div class="kpi"><div class="kpi-lbl">Pending Balance</div><div class="kpi-val" id="kpiPending" style="color:#fca5a5;">KES 0</div></div>
+        <div class="kpi"><div class="kpi-lbl">Expenses</div><div class="kpi-val" id="kpiExpenses" style="color:#fbbf24;">KES 0</div></div>
+        <div class="kpi"><div class="kpi-lbl">Net Profit</div><div class="kpi-val" id="kpiNet" style="color:#34d399;">KES 0</div></div>
         <div class="kpi"><div class="kpi-lbl">Occupied</div><div class="kpi-val" id="kpiOccupied" style="color:#fde68a;">0 / 0</div></div>
       </div>
 
@@ -488,9 +416,21 @@
       </div>
 
       <div id="unitsContainer"></div>
+
+      <!-- MONTHLY EXPENSES TRACKER -->
+      <div class="card" style="margin-top:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+          <div>
+            <h3 style="font-size:1.05rem; color:var(--gold-light);">🛠 Property Expenses (<span id="expMonthLbl"></span>)</h3>
+            <div style="font-size:0.78rem; color:var(--soft);">Track repairs, caretaker salary, security, or utility bills to see true net profit.</div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openExpenseModal()">+ Log Expense</button>
+        </div>
+        <div id="expensesList"></div>
+      </div>
     </section>
 
-    <!-- EDUCATING PEOPLE & WHY CHOOSE BOMARENT (EVERY POINT WITH PROPERTY PHOTOS) -->
+    <!-- EDUCATING PEOPLE & WHY CHOOSE BOMARENT -->
     <section class="edu-section">
       <div class="sec-head">
         <span class="sec-kicker">About BomaRent &amp; Why Choose Us</span>
@@ -541,11 +481,11 @@
         <article class="story-card flip">
           <div class="story-photo">
             <img src="https://images.unsplash.com/photo-1751945965560-9f46a8cd62e1?auto=format&fit=crop&w=900&q=75" alt="City View Apartment" loading="lazy" />
-            <span class="story-tag">04 • Rent + Utilities</span>
+            <span class="story-tag">04 • Water Meter &amp; Utilities</span>
           </div>
           <div class="story-body">
-            <h3>Track Water, Garbage &amp; Previous Arrears Together</h3>
-            <p>Rent is rarely the only bill. BomaRent lets you combine monthly rent, water/garbage fees, and any carried-forward arrears into one clear figure per unit—and accurately tracks partial payments throughout the month.</p>
+            <h3>Built-In Water Meter Calculator &amp; Arrears Tracking</h3>
+            <p>Simply enter each unit's previous and current water meter reading and your rate per unit—BomaRent calculates the exact water bill automatically, adds garbage fees or arrears, and tracks partial payments.</p>
             <ul class="story-points">
               <li>✅ Clear Paid, Partial, Unpaid, and Vacant status badges</li>
               <li>✅ Filter unpaid units instantly at the start of every month</li>
@@ -556,12 +496,11 @@
         <article class="story-card">
           <div class="story-photo">
             <img src="https://images.unsplash.com/photo-1776222075410-5acc108845c8?auto=format&fit=crop&w=900&q=75" alt="Warm Lit Residential Property at Dusk" loading="lazy" />
-            <span class="story-tag">05 • Live Cash Flow</span>
+            <span class="story-tag">05 • Net Profit &amp; CSV Reports</span>
           </div>
           <div class="story-body">
-            <h3>See Expected vs. Collected Rent at a Glance</h3>
-            <p>Switch to any billing month and immediately know your exact numbers: total expected rent from occupied units, how much cash has been collected so far, and total pending balances across your property.</p>
-            <p>Caretakers and property owners stay 100% aligned without calling back and forth for updates.</p>
+            <h3>Track Expenses, Net Profit &amp; Export Excel Reports</h3>
+            <p>Log monthly property expenses like plumbing repairs, caretaker pay, or compound electricity, and see your real <strong>Net Profit</strong> alongside collected rent—then download a clean CSV/Excel monthly statement anytime.</p>
           </div>
         </article>
 
@@ -572,8 +511,7 @@
           </div>
           <div class="story-body">
             <h3>Start Free, Zero Complex Setup &amp; Built for Kenya</h3>
-            <p>Enterprise real estate software costs thousands of shillings and requires training. BomaRent takes 60 seconds to set up—no complicated spreadsheets, no expensive hardware, and free forever for up to 3 units.</p>
-            <p>When your property grows past 3 units, upgrade to <strong>BomaRent Pro</strong> for just <strong>KES 800/month</strong> via M-Pesa for unlimited units and full peace of mind.</p>
+            <p>Enterprise real estate software costs thousands of shillings and requires training. BomaRent takes 60 seconds to set up—free forever for up to 3 units, and just <strong>KES 800/month</strong> via M-Pesa when your property grows.</p>
           </div>
         </article>
       </div>
@@ -595,9 +533,9 @@
             <p class="price-desc">Ideal for small plots, guest rooms, or trying BomaRent with zero risk.</p>
             <ul class="price-list">
               <li>✅ Up to <strong id="priceFreeUnits">3</strong> houses / units</li>
-              <li>✅ Monthly rent, water &amp; arrears tracking</li>
+              <li>✅ Water meter calculator, bills &amp; arrears</li>
               <li>✅ Official PNG receipts &amp; WhatsApp reminders</li>
-              <li>✅ Real-time Expected vs. Collected totals</li>
+              <li>✅ Property expense &amp; net profit tracker</li>
             </ul>
           </div>
           <button type="button" class="btn btn-outline btn-full" onclick="goToRegister()">Start Free Now →</button>
@@ -612,7 +550,7 @@
             <ul class="price-list">
               <li>✅ <strong>Unlimited</strong> houses, shops &amp; apartments</li>
               <li>✅ Custom Property Logo on every PNG receipt</li>
-              <li>✅ Full multi-month payment history &amp; records</li>
+              <li>✅ Full monthly CSV / Excel financial reports</li>
               <li>✅ Priority WhatsApp &amp; email support</li>
             </ul>
           </div>
@@ -621,7 +559,7 @@
       </div>
     </section>
 
-    <!-- CHROME DOWNLOAD / INSTALL APK SECTION AT BOTTOM -->
+    <!-- CHROME DOWNLOAD / INSTALL APK SECTION -->
     <section class="download-card">
       <h3>📱 Download BomaRent App for Your Device</h3>
       <p>Install BomaRent straight from Google Chrome onto your Android phone, tablet, or Windows/Mac desktop for instant one-tap access—no Play Store needed.</p>
@@ -641,26 +579,13 @@
       <h3>📞 Owner Support &amp; Property Assistance</h3>
       <p class="c-sub">Need help setting up your property, customizing your account, or activating BomaRent Pro? Reach out anytime:</p>
       <div class="contact-grid">
-        <div class="c-item">
-          <span>Support Email</span>
-          <a id="cDisplayEmail" href="mailto:enockbogonko60@gmail.com">enockbogonko60@gmail.com</a>
-        </div>
-        <div class="c-item">
-          <span>Phone / WhatsApp</span>
-          <strong id="cDisplayPhone">0745453169</strong>
-        </div>
-        <div class="c-item">
-          <span>M-Pesa Pro Upgrade</span>
-          <strong id="cDisplayMpesa"></strong>
-        </div>
-        <div class="c-item">
-          <span>Location</span>
-          <strong id="cDisplayLoc">Nairobi, Kenya</strong>
-        </div>
+        <div class="c-item"><span>Support Email</span><a id="cDisplayEmail" href="mailto:enockbogonko60@gmail.com">enockbogonko60@gmail.com</a></div>
+        <div class="c-item"><span>Phone / WhatsApp</span><strong id="cDisplayPhone">0745453169</strong></div>
+        <div class="c-item"><span>M-Pesa Pro Upgrade</span><strong id="cDisplayMpesa"></strong></div>
+        <div class="c-item"><span>Location</span><strong id="cDisplayLoc">Nairobi, Kenya</strong></div>
       </div>
     </section>
 
-    <!-- POLICIES BAR & FOOTER -->
     <div class="policies-bar">
       <button type="button" class="policy-link" onclick="openPolicy('privacy')">Privacy Policy</button>
       <button type="button" class="policy-link" onclick="openPolicy('terms')">Terms of Service</button>
@@ -681,7 +606,7 @@
     <span>Chat Support</span>
   </a>
 
-  <!-- ADD / EDIT UNIT MODAL -->
+  <!-- ADD / EDIT UNIT MODAL (WITH WATER METER CALCULATOR) -->
   <div class="modal-bg" id="unitModal">
     <div class="modal">
       <div class="modal-head">
@@ -694,10 +619,21 @@
           <div class="field"><label>Unit / Room No. *</label><input id="uNum" type="text" placeholder="e.g. A1 or Room 4" required /></div>
           <div class="field"><label>Monthly Rent (KES) *</label><input id="uRent" type="number" min="0" placeholder="e.g. 6500" required /></div>
         </div>
-        <div class="field-row">
-          <div class="field"><label>Water / Garbage Bill (KES)</label><input id="uBills" type="number" min="0" value="0" /></div>
-          <div class="field"><label>Previous Arrears (KES)</label><input id="uArrears" type="number" min="0" value="0" /></div>
+
+        <div class="meter-box">
+          <div class="meter-box-title">💧 Water Meter &amp; Garbage Calculator</div>
+          <div class="field-row-3">
+            <div class="field" style="margin-bottom:6px;"><label>Prev Reading</label><input id="uWaterPrev" type="number" min="0" value="0" oninput="calcUnitBills()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label>Curr Reading</label><input id="uWaterCurr" type="number" min="0" value="0" oninput="calcUnitBills()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label>Rate / Unit</label><input id="uWaterRate" type="number" min="0" value="150" oninput="calcUnitBills()" /></div>
+          </div>
+          <div class="field-row" style="margin-top:6px;">
+            <div class="field" style="margin-bottom:0;"><label>Garbage / Fixed Fee (KES)</label><input id="uGarbage" type="number" min="0" value="0" oninput="calcUnitBills()" /></div>
+            <div class="field" style="margin-bottom:0;"><label>Previous Arrears (KES)</label><input id="uArrears" type="number" min="0" value="0" /></div>
+          </div>
+          <div class="meter-preview" id="uWaterPreview">Water: 0 units = KES 0 • Total Bills: KES 0</div>
         </div>
+
         <div class="field"><label>Tenant Name (Leave blank if Vacant)</label><input id="uTenant" type="text" placeholder="e.g. Mary Wanjiku" /></div>
         <div class="field"><label>Tenant WhatsApp / Phone</label><input id="uPhone" type="tel" placeholder="e.g. 0712345678" /></div>
         <button type="submit" id="uSaveBtn" class="btn btn-primary btn-full">Save Unit</button>
@@ -711,6 +647,31 @@
       <div id="unitDeleteWrap" class="hidden" style="margin-top:12px;">
         <button type="button" class="btn btn-danger btn-full btn-sm" onclick="deleteCurrentUnit()">Delete This Unit</button>
       </div>
+    </div>
+  </div>
+
+  <!-- LOG EXPENSE MODAL -->
+  <div class="modal-bg" id="expenseModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Log Property Expense</h3>
+        <button class="close-x" onclick="closeModal('expenseModal')">✕</button>
+      </div>
+      <form onsubmit="saveExpense(event)">
+        <div class="field">
+          <label>Category *</label>
+          <select id="eCat">
+            <option value="Repairs">Plumbing / Repairs</option>
+            <option value="Caretaker">Caretaker / Watchman</option>
+            <option value="Utilities">Compound Water / Electricity</option>
+            <option value="Garbage">Garbage Collection</option>
+            <option value="Other">Other Expense</option>
+          </select>
+        </div>
+        <div class="field"><label>Description</label><input id="eDesc" type="text" placeholder="e.g. Replaced gate padlock &amp; tap" /></div>
+        <div class="field"><label>Amount (KES) *</label><input id="eAmt" type="number" min="1" required /></div>
+        <button type="submit" id="eSaveBtn" class="btn btn-primary btn-full">Save Expense</button>
+      </form>
     </div>
   </div>
 
@@ -738,7 +699,7 @@
         <h3>Official Rent Receipt</h3>
         <button class="close-x" onclick="closeModal('receiptModal')">✕</button>
       </div>
-      <canvas id="receiptCanvas" width="760" height="940" style="display:none;"></canvas>
+      <canvas id="receiptCanvas" width="760" height="960" style="display:none;"></canvas>
       <img id="receiptImg" class="receipt-preview" alt="Rent Receipt" />
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
         <a id="downloadReceiptBtn" class="btn btn-primary" download="rent-receipt.png">⬇ Save Image</a>
@@ -818,8 +779,8 @@
     // =========================================================
     // 1. CUSTOMIZE YOUR LOGO, SUPPORT & APK URL HERE
     // =========================================================
-    const BRAND_LOGO_URL   = ''; // Paste your custom logo URL or 'logo.png' in GitHub (leave '' for default emblem)
-    const APK_DOWNLOAD_URL = ''; // Optional: paste 'bomarent.apk' if you upload an APK file (leave '' to use Chrome App Install)
+    const BRAND_LOGO_URL   = ''; // Paste your custom logo URL or 'logo.png' in GitHub
+    const APK_DOWNLOAD_URL = ''; // Paste 'BomaRent.apk' after uploading APK from PWABuilder
 
     const PRO_PRICE_KES    = 800;
     const FREE_UNIT_LIMIT  = 3;
@@ -842,7 +803,6 @@
     document.getElementById('waFloatBtn').href =
       `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent('Hello BomaRent Support! I need help with my property account.')}`;
 
-    // Sync pricing section
     document.getElementById('priceFreeUnits').textContent = FREE_UNIT_LIMIT;
     document.getElementById('priceProAmount').textContent = PRO_PRICE_KES.toLocaleString();
 
@@ -852,9 +812,7 @@
       document.getElementById('rName').focus();
     }
 
-    // =========================================================
-    // 2. CLASSIC APARTMENTS BACKGROUND SLIDESHOW
-    // =========================================================
+    // Background Slideshow
     (function startSlideshow() {
       const slides = document.querySelectorAll('#bgSlideshow .bg-slide');
       if (slides.length < 2) return;
@@ -866,9 +824,7 @@
       }, 6000);
     })();
 
-    // =========================================================
-    // 3. CHROME PWA INSTALL / APK DOWNLOAD HANDLER
-    // =========================================================
+    // Chrome PWA Install / APK Download
     let deferredInstallPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -903,52 +859,23 @@
       }
     }
 
-    // =========================================================
-    // 4. POLICIES CONTENT
-    // =========================================================
+    // Policies
     const POLICIES = {
       privacy: {
         title: 'Privacy Policy',
-        html: `
-          <p><strong>Effective Date:</strong> December 2026</p>
-          <p>BomaRent respects the privacy of landlords, caretakers, and tenants using our platform.</p>
-          <h4>1. Information We Collect</h4>
-          <p>We store the property details, unit names, tenant contact info, rent charges, and payment records that you voluntarily enter into your BomaRent dashboard.</p>
-          <h4>2. How We Use Information</h4>
-          <p>Your data is used strictly to calculate balances, generate rent receipts, and pre-fill WhatsApp reminders initiated by you. We never sell or rent your tenant data to third parties.</p>
-          <h4>3. Deletion Requests</h4>
-          <p>To request removal of your property data, email us anytime at <strong>${SUPPORT_EMAIL}</strong>.</p>
-        `
+        html: `<p><strong>Effective Date:</strong> December 2026</p><p>BomaRent respects the privacy of landlords, caretakers, and tenants using our platform.</p><h4>1. Information We Collect</h4><p>We store property details, unit names, tenant contacts, rent/water charges, expenses, and payment records entered into your dashboard.</p><h4>2. How We Use Information</h4><p>Your data is used strictly to calculate balances, generate receipts, and pre-fill WhatsApp reminders initiated by you. We never sell tenant data.</p><h4>3. Deletion Requests</h4><p>Email <strong>${SUPPORT_EMAIL}</strong> anytime to remove your property records.</p>`
       },
       terms: {
         title: 'Terms of Service',
-        html: `
-          <p>By creating a property dashboard on BomaRent, you agree to the following terms:</p>
-          <h4>1. Accurate Records</h4>
-          <p>Landlords and caretakers are responsible for verifying M-Pesa confirmation codes and rent amounts before issuing receipts to tenants.</p>
-          <h4>2. Free &amp; Pro Plans</h4>
-          <p>The Free plan supports up to 3 units per property. Managing 4 or more units requires an active BomaRent Pro subscription (KES ${PRO_PRICE_KES}/month).</p>
-          <h4>3. Acceptable Use</h4>
-          <p>You agree not to use BomaRent to send spam, fraudulent payment demands, or unlawful messages. For disputes or support, contact <strong>${SUPPORT_EMAIL}</strong>.</p>
-        `
+        html: `<p>By creating a dashboard on BomaRent, you agree to these terms:</p><h4>1. Accurate Records</h4><p>Landlords and caretakers are responsible for verifying M-Pesa confirmation codes before issuing receipts.</p><h4>2. Free &amp; Pro Plans</h4><p>Free plan supports up to ${FREE_UNIT_LIMIT} units. Managing 4+ units requires BomaRent Pro (KES ${PRO_PRICE_KES}/month).</p><h4>3. Acceptable Use</h4><p>Do not use BomaRent for spam or fraudulent payment claims. Support: <strong>${SUPPORT_EMAIL}</strong>.</p>`
       },
       refund: {
         title: 'Billing & Refund Policy',
-        html: `
-          <h4>1. M-Pesa Activation</h4>
-          <p>BomaRent Pro upgrades (KES ${PRO_PRICE_KES}/month) are activated promptly after sending your M-Pesa confirmation message via WhatsApp.</p>
-          <h4>2. Cancellation &amp; Refunds</h4>
-          <p>You may cancel renewal anytime with no penalty. If you accidentally make a duplicate payment or experience an unresolvable technical issue within 48 hours of upgrading, email <strong>${SUPPORT_EMAIL}</strong> with your M-Pesa code for a full review and refund.</p>
-        `
+        html: `<h4>1. M-Pesa Activation</h4><p>BomaRent Pro upgrades (KES ${PRO_PRICE_KES}/month) are activated promptly after confirming your M-Pesa payment via WhatsApp.</p><h4>2. Cancellation &amp; Refunds</h4><p>Cancel anytime with zero penalty. For duplicate payments or unresolved technical issues within 48 hours, email <strong>${SUPPORT_EMAIL}</strong> with your M-Pesa code.</p>`
       },
       security: {
         title: 'Data Security Policy',
-        html: `
-          <h4>1. Cloud Storage</h4>
-          <p>All BomaRent property records are hosted over encrypted HTTPS connections backed by Supabase cloud infrastructure.</p>
-          <h4>2. Access Control</h4>
-          <p>Always choose a strong, private Edit PIN for your property and never share it publicly. Keep your device locked when handling tenant records. Report any security concerns immediately to <strong>${SUPPORT_EMAIL}</strong>.</p>
-        `
+        html: `<h4>1. Cloud Storage</h4><p>BomaRent runs over encrypted HTTPS backed by Supabase cloud infrastructure.</p><h4>2. Access Control</h4><p>Choose a strong private Edit PIN and keep it confidential. Report security issues to <strong>${SUPPORT_EMAIL}</strong>.</p>`
       }
     };
 
@@ -960,9 +887,7 @@
       openModal('policyModal');
     }
 
-    // =========================================================
-    // 5. SUPABASE BACKEND (PRE-FILLED FOR BOMARENT)
-    // =========================================================
+    // Supabase
     const SUPABASE_URL = 'https://mukmcoafzxcereavmofk.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_LxjgJLxM_f92zzeelrXiLw_aYtqx1D-';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -970,6 +895,7 @@
     let currentLandlord = null;
     let units = [];
     let payments = [];
+    let expenses = [];
     let activeFilter = 'all';
     let lastReceiptData = null;
 
@@ -1024,9 +950,7 @@
       const btn = document.getElementById('rBtn');
       const slug = cleanSlug(document.getElementById('rSlug').value);
       const whatsapp = normalizeWa(document.getElementById('rWa').value);
-      if (!slug || whatsapp.length < 10) {
-        return showMsg('err', 'Please enter a valid Property ID and WhatsApp number.');
-      }
+      if (!slug || whatsapp.length < 10) return showMsg('err', 'Please enter a valid Property ID and WhatsApp number.');
 
       btn.disabled = true; btn.textContent = 'Creating...';
       const { data, error } = await sb.from('landlords').insert([{
@@ -1089,14 +1013,16 @@
     }
 
     async function loadData() {
-      const [{ data: uData, error: uErr }, { data: pData, error: pErr }] = await Promise.all([
+      const [{ data: uData, error: uErr }, { data: pData, error: pErr }, { data: eData }] = await Promise.all([
         sb.from('units').select('*').eq('landlord_slug', currentLandlord.slug).order('unit_number', { ascending: true }),
-        sb.from('payments').select('*').eq('landlord_slug', currentLandlord.slug).order('paid_at', { ascending: false })
+        sb.from('payments').select('*').eq('landlord_slug', currentLandlord.slug).order('paid_at', { ascending: false }),
+        sb.from('expenses').select('*').eq('landlord_slug', currentLandlord.slug).order('created_at', { ascending: false })
       ]);
 
       if (uErr || pErr) return showMsg('err', (uErr || pErr).message);
       units = uData || [];
       payments = pData || [];
+      expenses = eData || [];
       renderPlanBar();
       renderDashboard();
     }
@@ -1125,6 +1051,7 @@
     function renderDashboard() {
       const month = document.getElementById('billingMonth').value || defaultMonth;
       const search = document.getElementById('unitSearch').value.trim().toLowerCase();
+      document.getElementById('expMonthLbl').textContent = formatMonthLabel(month);
 
       let totalExpected = 0, totalCollected = 0, totalPending = 0, occupiedCount = 0;
 
@@ -1152,9 +1079,17 @@
         return { ...u, isVacant, due, paid, balance, status, unitMonthPays };
       });
 
+      const monthExpenses = expenses.filter((x) => x.billing_month === month);
+      const totalExpenses = monthExpenses.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const netProfit = totalCollected - totalExpenses;
+
       document.getElementById('kpiExpected').textContent = `KES ${totalExpected.toLocaleString()}`;
       document.getElementById('kpiCollected').textContent = `KES ${totalCollected.toLocaleString()}`;
       document.getElementById('kpiPending').textContent = `KES ${totalPending.toLocaleString()}`;
+      document.getElementById('kpiExpenses').textContent = `KES ${totalExpenses.toLocaleString()}`;
+      const netEl = document.getElementById('kpiNet');
+      netEl.textContent = `KES ${netProfit.toLocaleString()}`;
+      netEl.style.color = netProfit >= 0 ? '#34d399' : '#fca5a5';
       document.getElementById('kpiOccupied').textContent = `${occupiedCount} / ${units.length}`;
 
       const filtered = enriched.filter((u) => {
@@ -1171,54 +1106,93 @@
       const container = document.getElementById('unitsContainer');
       if (units.length === 0) {
         container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No houses/units added yet. Tap <strong>+ Add House / Unit</strong> above to start!</div>`;
-        return;
-      }
-      if (filtered.length === 0) {
+      } else if (filtered.length === 0) {
         container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No units match this filter.</div>`;
-        return;
+      } else {
+        const statusMeta = {
+          paid: { cls: 'st-paid', txt: 'PAID' },
+          partial: { cls: 'st-partial', txt: 'PARTIAL' },
+          unpaid: { cls: 'st-unpaid', txt: 'UNPAID' },
+          vacant: { cls: 'st-vacant', txt: 'VACANT' }
+        };
+
+        container.innerHTML = filtered.map((u) => {
+          const st = statusMeta[u.status];
+          const subParts = [`Rent KES ${Number(u.monthly_rent).toLocaleString()}`];
+          const meterUnits = Math.max(0, Number(u.water_curr || 0) - Number(u.water_prev || 0));
+          if (meterUnits > 0) {
+            subParts.push(`💧 ${u.water_prev}→${u.water_curr} (${meterUnits}u = KES ${(meterUnits * Number(u.water_rate || 0)).toLocaleString()})`);
+          }
+          if (Number(u.garbage_fee || 0) > 0) {
+            subParts.push(`Garbage KES ${Number(u.garbage_fee).toLocaleString()}`);
+          } else if (meterUnits === 0 && Number(u.monthly_bills || 0) > 0) {
+            subParts.push(`Bills KES ${Number(u.monthly_bills).toLocaleString()}`);
+          }
+          if (u.arrears > 0) subParts.push(`Arrears KES ${Number(u.arrears).toLocaleString()}`);
+
+          return `
+            <div class="unit-card">
+              <div class="unit-top">
+                <div>
+                  <div class="unit-name-row">
+                    <span class="unit-tag">${esc(u.unit_number)}</span>
+                    <span class="tenant-name">${u.isVacant ? 'Vacant Unit' : esc(u.tenant_name)}</span>
+                  </div>
+                  <div style="font-size:0.76rem; color:var(--soft); margin-top:4px;">${subParts.join(' • ')}</div>
+                </div>
+                <span class="status ${st.cls}">${st.txt}</span>
+              </div>
+
+              <div class="unit-nums">
+                <div><span>Total Due</span><strong>KES ${u.due.toLocaleString()}</strong></div>
+                <div><span>Paid (${esc(month)})</span><strong style="color:#34d399;">KES ${u.paid.toLocaleString()}</strong></div>
+                <div><span>Balance</span><strong style="color:${u.balance > 0 ? '#fca5a5' : '#34d399'};">KES ${u.balance.toLocaleString()}</strong></div>
+              </div>
+
+              <div class="unit-actions">
+                ${!u.isVacant ? `<button class="btn btn-green btn-sm" onclick="openPayModal('${u.id}')">+ Log Payment</button>` : ''}
+                ${u.paid > 0 ? `<button class="btn btn-outline btn-sm" onclick="openReceiptForUnit('${u.id}')">🧾 Receipt</button>` : ''}
+                ${!u.isVacant && u.balance > 0 ? `<button class="btn btn-wa btn-sm" onclick="sendReminder('${u.id}')">💬 Remind</button>` : ''}
+                <button class="btn btn-outline btn-sm" onclick="openEditUnitModal('${u.id}')">✏️ Edit</button>
+              </div>
+            </div>
+          `;
+        }).join('');
       }
 
-      const statusMeta = {
-        paid: { cls: 'st-paid', txt: 'PAID' },
-        partial: { cls: 'st-partial', txt: 'PARTIAL' },
-        unpaid: { cls: 'st-unpaid', txt: 'UNPAID' },
-        vacant: { cls: 'st-vacant', txt: 'VACANT' }
-      };
-
-      container.innerHTML = filtered.map((u) => {
-        const st = statusMeta[u.status];
-        const subParts = [`Rent KES ${Number(u.monthly_rent).toLocaleString()}`];
-        if (u.monthly_bills > 0) subParts.push(`Bills KES ${Number(u.monthly_bills).toLocaleString()}`);
-        if (u.arrears > 0) subParts.push(`Arrears KES ${Number(u.arrears).toLocaleString()}`);
-
-        return `
-          <div class="unit-card">
-            <div class="unit-top">
-              <div>
-                <div class="unit-name-row">
-                  <span class="unit-tag">${esc(u.unit_number)}</span>
-                  <span class="tenant-name">${u.isVacant ? 'Vacant Unit' : esc(u.tenant_name)}</span>
-                </div>
-                <div style="font-size:0.76rem; color:var(--soft); margin-top:4px;">${subParts.join(' • ')}</div>
-              </div>
-              <span class="status ${st.cls}">${st.txt}</span>
+      // Render Expenses List
+      const expEl = document.getElementById('expensesList');
+      if (monthExpenses.length === 0) {
+        expEl.innerHTML = `<p style="font-size:0.84rem; color:var(--soft);">No expenses logged for ${esc(formatMonthLabel(month))}.</p>`;
+      } else {
+        expEl.innerHTML = monthExpenses.map((ex) => `
+          <div class="exp-row">
+            <div>
+              <strong>${esc(ex.category)}</strong>
+              <span style="color:var(--soft);"> ${ex.description ? '• ' + esc(ex.description) : ''}</span>
             </div>
-
-            <div class="unit-nums">
-              <div><span>Total Due</span><strong>KES ${u.due.toLocaleString()}</strong></div>
-              <div><span>Paid (${esc(month)})</span><strong style="color:#34d399;">KES ${u.paid.toLocaleString()}</strong></div>
-              <div><span>Balance</span><strong style="color:${u.balance > 0 ? '#fca5a5' : '#34d399'};">KES ${u.balance.toLocaleString()}</strong></div>
-            </div>
-
-            <div class="unit-actions">
-              ${!u.isVacant ? `<button class="btn btn-green btn-sm" onclick="openPayModal('${u.id}')">+ Log Payment</button>` : ''}
-              ${u.paid > 0 ? `<button class="btn btn-outline btn-sm" onclick="openReceiptForUnit('${u.id}')">🧾 Receipt</button>` : ''}
-              ${!u.isVacant && u.balance > 0 ? `<button class="btn btn-wa btn-sm" onclick="sendReminder('${u.id}')">💬 Remind</button>` : ''}
-              <button class="btn btn-outline btn-sm" onclick="openEditUnitModal('${u.id}')">✏️ Edit</button>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <strong style="color:#fbbf24;">KES ${Number(ex.amount).toLocaleString()}</strong>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteExpense('${ex.id}')">✕</button>
             </div>
           </div>
-        `;
-      }).join('');
+        `).join('');
+      }
+    }
+
+    // Water Meter Live Calculation
+    function calcUnitBills() {
+      const prev = parseInt(document.getElementById('uWaterPrev').value, 10) || 0;
+      const curr = parseInt(document.getElementById('uWaterCurr').value, 10) || 0;
+      const rate = parseInt(document.getElementById('uWaterRate').value, 10) || 0;
+      const garbage = parseInt(document.getElementById('uGarbage').value, 10) || 0;
+
+      const used = Math.max(0, curr - prev);
+      const waterCost = used * rate;
+      const totalBills = waterCost + garbage;
+      document.getElementById('uWaterPreview').textContent =
+        `Water: ${used} units × KES ${rate} = KES ${waterCost.toLocaleString()} • Total Bills: KES ${totalBills.toLocaleString()}`;
+      return totalBills;
     }
 
     function openAddUnitModal() {
@@ -1228,8 +1202,12 @@
       document.getElementById('unitModalTitle').textContent = 'Add House / Unit';
       document.getElementById('unitForm').reset();
       document.getElementById('uId').value = '';
-      document.getElementById('uBills').value = 0;
+      document.getElementById('uWaterPrev').value = 0;
+      document.getElementById('uWaterCurr').value = 0;
+      document.getElementById('uWaterRate').value = 150;
+      document.getElementById('uGarbage').value = 0;
       document.getElementById('uArrears').value = 0;
+      calcUnitBills();
       document.getElementById('unitPayHistoryWrap').classList.add('hidden');
       document.getElementById('unitDeleteWrap').classList.add('hidden');
       openModal('unitModal');
@@ -1242,10 +1220,14 @@
       document.getElementById('uId').value = u.id;
       document.getElementById('uNum').value = u.unit_number;
       document.getElementById('uRent').value = u.monthly_rent;
-      document.getElementById('uBills').value = u.monthly_bills || 0;
+      document.getElementById('uWaterPrev').value = u.water_prev || 0;
+      document.getElementById('uWaterCurr').value = u.water_curr || 0;
+      document.getElementById('uWaterRate').value = u.water_rate ?? 150;
+      document.getElementById('uGarbage').value = u.garbage_fee || ((u.water_curr || 0) <= (u.water_prev || 0) ? (u.monthly_bills || 0) : 0);
       document.getElementById('uArrears').value = u.arrears || 0;
       document.getElementById('uTenant').value = u.tenant_name || '';
       document.getElementById('uPhone').value = u.tenant_phone || '';
+      calcUnitBills();
       document.getElementById('unitDeleteWrap').classList.remove('hidden');
 
       const month = document.getElementById('billingMonth').value || defaultMonth;
@@ -1257,10 +1239,7 @@
         histWrap.classList.remove('hidden');
         histEl.innerHTML = pays.map((p) => `
           <div class="pay-hist-row">
-            <div>
-              <strong>KES ${Number(p.amount).toLocaleString()}</strong>
-              <span style="color:var(--soft);"> ${p.mpesa_code ? '• ' + esc(p.mpesa_code) : ''}</span>
-            </div>
+            <div><strong>KES ${Number(p.amount).toLocaleString()}</strong> <span style="color:var(--soft);">${p.mpesa_code ? '• ' + esc(p.mpesa_code) : ''}</span></div>
             <button type="button" class="btn btn-danger btn-sm" onclick="deletePayment('${p.id}')">Remove</button>
           </div>
         `).join('');
@@ -1274,11 +1253,17 @@
       e.preventDefault();
       const btn = document.getElementById('uSaveBtn');
       const id = document.getElementById('uId').value;
+      const water_prev = parseInt(document.getElementById('uWaterPrev').value, 10) || 0;
+      const water_curr = parseInt(document.getElementById('uWaterCurr').value, 10) || 0;
+      const water_rate = parseInt(document.getElementById('uWaterRate').value, 10) || 0;
+      const garbage_fee = parseInt(document.getElementById('uGarbage').value, 10) || 0;
+      const monthly_bills = calcUnitBills();
+
       const payload = {
         landlord_slug: currentLandlord.slug,
         unit_number: document.getElementById('uNum').value.trim(),
         monthly_rent: parseInt(document.getElementById('uRent').value, 10) || 0,
-        monthly_bills: parseInt(document.getElementById('uBills').value, 10) || 0,
+        water_prev, water_curr, water_rate, garbage_fee, monthly_bills,
         arrears: parseInt(document.getElementById('uArrears').value, 10) || 0,
         tenant_name: document.getElementById('uTenant').value.trim(),
         tenant_phone: normalizeWa(document.getElementById('uPhone').value)
@@ -1312,13 +1297,87 @@
       await loadData();
     }
 
+    // Expenses
+    function openExpenseModal() {
+      document.getElementById('eDesc').value = '';
+      document.getElementById('eAmt').value = '';
+      openModal('expenseModal');
+    }
+
+    async function saveExpense(e) {
+      e.preventDefault();
+      const btn = document.getElementById('eSaveBtn');
+      const billing_month = document.getElementById('billingMonth').value || defaultMonth;
+      const category = document.getElementById('eCat').value;
+      const description = document.getElementById('eDesc').value.trim();
+      const amount = parseInt(document.getElementById('eAmt').value, 10);
+      if (!amount || amount < 1) return alert('Enter a valid amount.');
+
+      btn.disabled = true; btn.textContent = 'Saving...';
+      const { error } = await sb.from('expenses').insert([{
+        landlord_slug: currentLandlord.slug, billing_month, category, description, amount
+      }]);
+      btn.disabled = false; btn.textContent = 'Save Expense';
+      if (error) return alert('Error: ' + error.message);
+      closeModal('expenseModal');
+      await loadData();
+    }
+
+    async function deleteExpense(id) {
+      if (!confirm('Remove this expense?')) return;
+      const { error } = await sb.from('expenses').delete().eq('id', id);
+      if (error) return alert('Error: ' + error.message);
+      await loadData();
+    }
+
+    // Export Monthly CSV / Excel Report
+    function exportMonthlyCsv() {
+      const month = document.getElementById('billingMonth').value || defaultMonth;
+      const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+
+      const rows = [
+        [q('BomaRent Monthly Statement'), q(currentLandlord.property_name), q(formatMonthLabel(month))],
+        [],
+        [q('Unit'), q('Tenant'), q('Phone'), q('Rent (KES)'), q('Water/Bills (KES)'), q('Arrears (KES)'), q('Total Due'), q('Paid'), q('Balance'), q('Status')]
+      ];
+
+      let totDue = 0, totPaid = 0, totBal = 0;
+      units.forEach((u) => {
+        const isVacant = !u.tenant_name || !u.tenant_name.trim();
+        const due = Number(u.monthly_rent || 0) + Number(u.monthly_bills || 0) + Number(u.arrears || 0);
+        const paid = payments.filter((p) => p.unit_id === u.id && p.billing_month === month).reduce((s, p) => s + Number(p.amount || 0), 0);
+        const bal = Math.max(0, due - paid);
+        const st = isVacant ? 'VACANT' : (bal <= 0 ? 'PAID' : (paid > 0 ? 'PARTIAL' : 'UNPAID'));
+        if (!isVacant) { totDue += due; totPaid += paid; totBal += bal; }
+        rows.push([q(u.unit_number), q(u.tenant_name || 'Vacant'), q(u.tenant_phone || ''), u.monthly_rent, u.monthly_bills || 0, u.arrears || 0, due, paid, bal, q(st)]);
+      });
+
+      const monthExp = expenses.filter((x) => x.billing_month === month);
+      const totExp = monthExp.reduce((s, x) => s + Number(x.amount || 0), 0);
+
+      rows.push([], [q('TOTALS'), '', '', '', '', '', totDue, totPaid, totBal, '']);
+      rows.push([], [q('PROPERTY EXPENSES')], [q('Category'), q('Description'), q('Amount (KES)')]);
+      monthExp.forEach((ex) => rows.push([q(ex.category), q(ex.description || ''), ex.amount]));
+      rows.push([], [q('Total Collected'), totPaid], [q('Total Expenses'), totExp], [q('Net Profit'), totPaid - totExp]);
+
+      const csv = rows.map((r) => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `BomaRent-${currentLandlord.slug}-${month}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // Payments & PNG Receipts
     function openPayModal(unitId) {
       const u = units.find((x) => x.id === unitId);
       if (!u) return;
       const month = document.getElementById('billingMonth').value || defaultMonth;
-      const paid = payments
-        .filter((p) => p.unit_id === unitId && p.billing_month === month)
-        .reduce((s, p) => s + Number(p.amount || 0), 0);
+      const paid = payments.filter((p) => p.unit_id === unitId && p.billing_month === month).reduce((s, p) => s + Number(p.amount || 0), 0);
       const due = Number(u.monthly_rent || 0) + Number(u.monthly_bills || 0) + Number(u.arrears || 0);
       const remaining = Math.max(0, due - paid);
 
@@ -1342,14 +1401,7 @@
       if (!amount || amount < 1) return alert('Enter a valid amount.');
 
       btn.disabled = true; btn.textContent = 'Saving...';
-      const { error } = await sb.from('payments').insert([{
-        landlord_slug: currentLandlord.slug,
-        unit_id,
-        billing_month,
-        amount,
-        mpesa_code,
-        note
-      }]);
+      const { error } = await sb.from('payments').insert([{ landlord_slug: currentLandlord.slug, unit_id, billing_month, amount, mpesa_code, note }]);
       btn.disabled = false; btn.textContent = 'Save Payment & View Receipt';
 
       if (error) return alert('Error: ' + error.message);
@@ -1378,101 +1430,75 @@
       const W = cvs.width, H = cvs.height;
 
       const renderReceiptImage = (customLogoImg = null) => {
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, W, H);
-
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(0, 0, W, 190);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, 190);
 
         const maxTitleW = customLogoImg ? W - 210 : W - 96;
-        ctx.fillStyle = '#fde68a';
-        ctx.font = 'bold 36px sans-serif';
+        ctx.fillStyle = '#fde68a'; ctx.font = 'bold 36px sans-serif';
         ctx.fillText(currentLandlord.property_name.toUpperCase(), 48, 76, maxTitleW);
-
-        ctx.fillStyle = '#34d399';
-        ctx.font = 'bold 23px sans-serif';
+        ctx.fillStyle = '#34d399'; ctx.font = 'bold 23px sans-serif';
         ctx.fillText('OFFICIAL RENT RECEIPT', 48, 120);
-
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '20px sans-serif';
+        ctx.fillStyle = '#94a3b8'; ctx.font = '20px sans-serif';
         ctx.fillText(`Receipt #: ${receiptNo}   •   Date: ${new Date().toLocaleDateString('en-KE')}`, 48, 158, maxTitleW);
 
         if (customLogoImg) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(W - 96, 95, 48, 0, Math.PI * 2);
-          ctx.closePath();
-          ctx.clip();
-          ctx.drawImage(customLogoImg, W - 144, 47, 96, 96);
-          ctx.restore();
+          ctx.save(); ctx.beginPath(); ctx.arc(W - 96, 95, 48, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+          ctx.drawImage(customLogoImg, W - 144, 47, 96, 96); ctx.restore();
         }
 
         const isPaidFull = balance <= 0;
-        ctx.strokeStyle = isPaidFull ? '#10b981' : '#f59e0b';
-        ctx.lineWidth = 5;
+        ctx.strokeStyle = isPaidFull ? '#10b981' : '#f59e0b'; ctx.lineWidth = 5;
         ctx.strokeRect(W - 220, 225, 172, 58);
         ctx.fillStyle = isPaidFull ? '#059669' : '#d97706';
-        ctx.font = 'bold 26px sans-serif';
-        ctx.textAlign = 'center';
+        ctx.font = 'bold 26px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText(isPaidFull ? 'PAID IN FULL' : 'PARTIAL', W - 134, 263);
         ctx.textAlign = 'left';
 
-        ctx.fillStyle = '#64748b';
-        ctx.font = 'bold 20px sans-serif';
-        ctx.fillText('TENANT & UNIT', 48, 250);
-        ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 30px sans-serif';
-        ctx.fillText(u.tenant_name || 'Tenant', 48, 290, 460);
-        ctx.fillStyle = '#334155';
-        ctx.font = '22px sans-serif';
+        ctx.fillStyle = '#64748b'; ctx.font = 'bold 20px sans-serif'; ctx.fillText('TENANT & UNIT', 48, 250);
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 30px sans-serif'; ctx.fillText(u.tenant_name || 'Tenant', 48, 290, 460);
+        ctx.fillStyle = '#334155'; ctx.font = '22px sans-serif';
         ctx.fillText(`Unit: ${u.unit_number}   •   Month: ${formatMonthLabel(month)}`, 48, 326, W - 96);
 
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(48, 360); ctx.lineTo(W - 48, 360); ctx.stroke();
 
         let y = 415;
         function drawRow(label, val, bold = false, color = '#0f172a') {
           ctx.fillStyle = bold ? '#0f172a' : '#475569';
           ctx.font = (bold ? 'bold ' : '') + '24px sans-serif';
-          ctx.fillText(label, 48, y);
-          ctx.fillStyle = color;
-          ctx.font = 'bold 24px sans-serif';
-          ctx.textAlign = 'right';
-          ctx.fillText(val, W - 48, y);
-          ctx.textAlign = 'left';
-          y += 52;
+          ctx.fillText(label, 48, y, 420);
+          ctx.fillStyle = color; ctx.font = 'bold 24px sans-serif';
+          ctx.textAlign = 'right'; ctx.fillText(val, W - 48, y); ctx.textAlign = 'left';
+          y += 50;
         }
 
         drawRow('Monthly Rent', `KES ${Number(u.monthly_rent).toLocaleString()}`);
-        if (u.monthly_bills > 0) drawRow('Water / Garbage Bills', `KES ${Number(u.monthly_bills).toLocaleString()}`);
+        const meterU = Math.max(0, Number(u.water_curr || 0) - Number(u.water_prev || 0));
+        if (meterU > 0) {
+          drawRow(`Water (${u.water_prev}→${u.water_curr}, ${meterU}u)`, `KES ${(meterU * Number(u.water_rate || 0)).toLocaleString()}`);
+          if (Number(u.garbage_fee || 0) > 0) drawRow('Garbage / Fixed Fee', `KES ${Number(u.garbage_fee).toLocaleString()}`);
+        } else if (u.monthly_bills > 0) {
+          drawRow('Water / Garbage Bills', `KES ${Number(u.monthly_bills).toLocaleString()}`);
+        }
         if (u.arrears > 0) drawRow('Previous Arrears', `KES ${Number(u.arrears).toLocaleString()}`);
         drawRow('Total Due for Month', `KES ${due.toLocaleString()}`, true);
 
-        y += 10;
-        ctx.fillStyle = '#f0fdf4';
-        ctx.fillRect(48, y - 34, W - 96, 130);
-        ctx.strokeStyle = '#86efac';
-        ctx.strokeRect(48, y - 34, W - 96, 130);
+        y += 8;
+        ctx.fillStyle = '#f0fdf4'; ctx.fillRect(48, y - 34, W - 96, 126);
+        ctx.strokeStyle = '#86efac'; ctx.strokeRect(48, y - 34, W - 96, 126);
 
         y += 6;
         drawRow(`Paid (${formatMonthLabel(month)})`, `KES ${totalPaid.toLocaleString()}`, true, '#059669');
         drawRow('Remaining Balance', `KES ${balance.toLocaleString()}`, true, balance > 0 ? '#dc2626' : '#059669');
 
-        y += 30;
-        ctx.fillStyle = '#475569';
-        ctx.font = '21px sans-serif';
+        y += 28;
+        ctx.fillStyle = '#475569'; ctx.font = '21px sans-serif';
         ctx.fillText(`Payment Ref / M-Pesa Code: ${shownCode || 'Cash / Recorded'}`, 48, y, W - 96);
-        y += 36;
-        if (currentLandlord.mpesa_info) {
-          ctx.fillText(`Pay To: ${currentLandlord.mpesa_info}`, 48, y, W - 96);
-        }
+        y += 34;
+        if (currentLandlord.mpesa_info) ctx.fillText(`Pay To: ${currentLandlord.mpesa_info}`, 48, y, W - 96);
 
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillRect(0, H - 84, W, 84);
-        ctx.fillStyle = '#64748b';
-        ctx.font = '19px sans-serif';
-        ctx.textAlign = 'center';
+        ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, H - 84, W, 84);
+        ctx.fillStyle = '#64748b'; ctx.font = '19px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('Generated with BomaRent • Verified Property Record', W / 2, H - 36);
         ctx.textAlign = 'left';
 
@@ -1513,19 +1539,14 @@
       ].filter(Boolean);
 
       const phone = u.tenant_phone || '';
-      const url = phone
-        ? `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`
-        : `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
-      window.open(url, '_blank');
+      window.open(phone ? `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}` : `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
     });
 
     function sendReminder(unitId) {
       const u = units.find((x) => x.id === unitId);
       if (!u) return;
       const month = document.getElementById('billingMonth').value || defaultMonth;
-      const paid = payments
-        .filter((p) => p.unit_id === unitId && p.billing_month === month)
-        .reduce((s, p) => s + Number(p.amount || 0), 0);
+      const paid = payments.filter((p) => p.unit_id === unitId && p.billing_month === month).reduce((s, p) => s + Number(p.amount || 0), 0);
       const due = Number(u.monthly_rent || 0) + Number(u.monthly_bills || 0) + Number(u.arrears || 0);
       const balance = Math.max(0, due - paid);
 
@@ -1541,10 +1562,7 @@
         'Thank you!'
       ].filter(Boolean).join('\n');
 
-      const url = u.tenant_phone
-        ? `https://wa.me/${u.tenant_phone}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank');
+      window.open(u.tenant_phone ? `https://wa.me/${u.tenant_phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     function openSettingsModal() {
@@ -1583,10 +1601,7 @@
 
       if (file) {
         const reader = new FileReader();
-        reader.onload = (ev) => {
-          localStorage.setItem('bomarent_logo_' + currentLandlord.slug, ev.target.result);
-          proceedSave();
-        };
+        reader.onload = (ev) => { localStorage.setItem('bomarent_logo_' + currentLandlord.slug, ev.target.result); proceedSave(); };
         reader.readAsDataURL(file);
       } else {
         proceedSave();
